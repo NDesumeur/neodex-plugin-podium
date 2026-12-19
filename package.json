@@ -1,0 +1,13 @@
+{
+  "name": "neodex-plugin-podium",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "@babylonjs/loaders": "^9.40.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

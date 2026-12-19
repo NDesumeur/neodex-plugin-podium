@@ -1,0 +1,462 @@
+.pdView { position: relative; overflow: hidden; background: #0b1220; font-family: 'Segoe UI', system-ui, sans-serif; color: #fff; user-select: none; }
+.pdView canvas { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; display: block; }
+.pdView .pdLayer { position: absolute; inset: 0; pointer-events: none; }
+.pdView button { font: inherit; color: inherit; cursor: pointer; }
+/* le tableau de score, façon télévision */
+.pdScore { position: absolute; left: 22px; top: 18px; display: grid; grid-template-columns: auto auto auto; max-width: calc(100% - 44px); border-radius: 6px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.35); font-size: 17px; }
+.pdScore > div { display: contents; }
+.pdScore.s-boxe, .pdScore.s-bowling { display: block; box-shadow: none; overflow: visible; }
+.pdScore.s-boxe { left: 50%; transform: translateX(-50%); }
+.pdScore > .pdBox { display: grid; }
+.pdScore span { padding: 6px 12px; background: rgba(10,22,48,.92); display: flex; align-items: center; gap: 8px; }
+.pdScore span.n { min-width: 150px; font-weight: 600; letter-spacing: .3px; }
+.pdScore span.g { background: rgba(255,255,255,.95); color: #0a1630; font-weight: 800; justify-content: center; min-width: 22px; }
+.pdScore span.p { background: #ffd24a; color: #0a1630; font-weight: 800; justify-content: center; min-width: 40px; }
+.pdScore i.sv { width: 8px; height: 8px; border-radius: 50%; background: #c6ff3a; box-shadow: 0 0 6px #c6ff3a; visibility: hidden; }
+.pdScore i.sv.on { visibility: visible; }
+.pdScore > div + div span { border-top: 1px solid rgba(255,255,255,.08); }
+/* l'annonce au centre */
+.pdCall { position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%) scale(.9); font-size: 54px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 4px 24px rgba(0,0,0,.6); opacity: 0; transition: opacity .25s, transform .35s cubic-bezier(.2,1.4,.4,1); white-space: nowrap; }
+.pdCall.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.pdCall small { display: block; font-size: 20px; font-weight: 600; opacity: .85; text-align: center; margin-top: 4px; }
+.pdSpeed { position: absolute; right: 26px; top: 20px; background: rgba(10,22,48,.85); padding: 8px 14px; border-radius: 6px; font-size: 15px; opacity: 0; transition: opacity .3s; }
+.pdSpeed.on { opacity: 1; }
+.pdSpeed b { font-size: 24px; color: #c6ff3a; }
+/* la jauge de puissance (coup préparé) */
+.pdPow { position: absolute; left: 50%; bottom: 46px; width: 220px; height: 10px; transform: translateX(-50%); border-radius: 6px; background: rgba(0,0,0,.45); opacity: 0; transition: opacity .15s; box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+.pdPow.on { opacity: 1; }
+.pdPow s { display: none; position: absolute; top: 0; bottom: 0; left: 68.3%; width: 10%; background: rgba(110,255,110,.45); box-shadow: 0 0 0 1px #6dff6d inset; }
+.pdPow.zone s { display: block; }
+.pdPow i { display: block; height: 100%; max-width: 100%; border-radius: 6px; width: 0; background: linear-gradient(90deg, #4ad6ff, #c6ff3a 70%, #ffd24a); }
+.pdPow em { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 13px; font-weight: 700; text-shadow: 0 1px 4px #000; }
+.pdEl { position: absolute; left: 26px; bottom: 22px; width: 190px; font-size: 14px; font-weight: 800; text-shadow: 0 1px 4px #000; }
+.pdEl[hidden] { display: none; }
+.pdEl b { display: block; margin-bottom: 5px; } .pdEl kbd { background: #ffd24a; color: #111; border-radius: 5px; padding: 1px 8px; font: inherit; text-shadow: none; }
+.pdEl i { display: block; height: 10px; border-radius: 6px; overflow: hidden; background: rgba(0,0,0,.5); box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+.pdEl u { display: block; height: 100%; background: linear-gradient(90deg, #ffb02e, #ff5a1f); transition: width .25s; }
+.pdEl.full i, .pdEl.fire i { box-shadow: 0 0 0 1px #ffd24a, 0 0 16px 3px rgba(255,110,30,.8); } .pdEl.full { animation: pdFull .7s ease-in-out infinite alternate; transform-origin: left bottom; } .pdEl.fire b { color: #ff9a3a; }
+@keyframes pdFull { to { transform: scale(1.07); } } @media (prefers-reduced-motion: reduce) { .pdEl.full { animation: none; } }
+@media (max-width: 1150px) { .pdEl { bottom: 84px; left: 14px; width: 130px; } }
+.pdHint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 13px; opacity: .75; text-shadow: 0 1px 4px #000; white-space: nowrap; }
+.pdHint kbd { background: rgba(255,255,255,.16); border-radius: 4px; padding: 1px 6px; font: inherit; font-weight: 700; margin: 0 2px; }
+.pdNet { position: absolute; right: 26px; bottom: 16px; font-size: 13px; opacity: .8; }
+/* le menu */
+.pdMenu { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; overflow-y: auto; padding: 14px 0; box-sizing: border-box; gap: 18px; pointer-events: auto; background: radial-gradient(ellipse at 50% 30%, rgba(10,20,40,.15), rgba(5,10,22,.82) 70%); backdrop-filter: blur(2px); }
+.pdMenu[hidden] { display: none; }
+.pdMenu h1 { margin: 0; font-size: 64px; letter-spacing: 10px; font-weight: 900; background: linear-gradient(180deg, #fff, #ffd24a 120%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 18px rgba(0,0,0,.5)); }
+.pdMenu .sub { margin-top: -12px; opacity: .8; letter-spacing: 3px; font-size: 14px; text-transform: uppercase; }
+.pdSports { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.pdSport { width: 200px; min-height: 150px; padding: 12px; text-align: center; border-radius: 12px; border: 2px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-weight: 700; font-size: 17px; transition: transform .15s, border-color .15s, background .15s; }
+.pdSport svg { width: 46px; height: 46px; }
+.pdSport span { font-size: 20px; }
+.pdSports.small .pdSport { width: 130px; min-height: 86px; } .pdSports.small svg { width: 30px; height: 30px; } .pdSports.small span { font-size: 16px; }
+.pdSport.on { border-color: #ffd24a; background: rgba(255,210,74,.16); transform: translateY(-3px); }
+.pdSport[disabled] { opacity: .45; cursor: default; }
+.pdSport small { font-weight: 500; font-size: 12.5px; opacity: .8; line-height: 1.3; }
+.pdRows { display: grid; grid-template-columns: auto auto; gap: 10px 18px; align-items: center; background: rgba(8,16,34,.7); padding: 18px 22px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); }
+.pdRows label { opacity: .85; font-size: 15px; }
+.pdSeg { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdSeg button { border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); border-radius: 8px; padding: 7px 12px; font-size: 14px; }
+.pdSeg button.on { background: #ffd24a; color: #0a1630; border-color: #ffd24a; font-weight: 700; }
+.pdSeg button:focus-visible, .pdGo:focus-visible, .pdSport:focus-visible { outline: 2px solid #4ad6ff; outline-offset: 2px; }
+.pdGo { background: linear-gradient(180deg, #ffe17a, #ffbf1f); color: #1a1200; border: 0; border-radius: 12px; padding: 13px 40px; font-size: 20px; font-weight: 800; letter-spacing: 1px; box-shadow: 0 8px 26px rgba(255,190,30,.35); }
+.pdGo.blue { background: linear-gradient(180deg, #7fdcff, #2f9bff); color: #041a33; box-shadow: 0 8px 26px rgba(47,155,255,.35); }
+.pdGo.alt { background: rgba(255,255,255,.1); color: #fff; box-shadow: none; border: 1px solid rgba(255,255,255,.2); font-size: 16px; padding: 11px 22px; }
+.pdOnline { display: flex; gap: 8px; align-items: center; }
+.pdOnline input { width: 120px; padding: 9px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.35); color: #fff; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; text-align: center; }
+.pdMsg { min-height: 20px; font-size: 14px; opacity: .9; text-align: center; max-width: 560px; }
+.pdLoad { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; letter-spacing: 2px; background: #0b1220; pointer-events: none; transition: opacity .6s; }
+.pdLoad.off { opacity: 0; }
+.pdPause { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; background: rgba(5,10,22,.6); pointer-events: auto; }
+.pdPause[hidden] { display: none; }
+.pdEnd { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(8,16,34,.9); border-radius: 16px; padding: 24px 30px; min-width: 380px; pointer-events: auto; border: 1px solid rgba(255,255,255,.12); text-align: center; }
+.pdEnd[hidden] { display: none; }
+.pdEnd h2 { margin: 0 0 6px; font-size: 34px; }
+.pdEnd table { margin: 14px auto; border-collapse: collapse; font-size: 15px; }
+.pdEnd td { padding: 4px 12px; } .pdEnd td:first-child { text-align: right; opacity: .75; }
+.pdEnd .btns { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+
+.pdFeel { position: absolute; left: 50%; top: 30%; transform: translate(-50%, 0) scale(.9); font-size: 30px; font-weight: 900; text-align: center; opacity: 0; transition: opacity .12s, transform .12s; text-shadow: 0 2px 10px rgba(0,0,0,.7); pointer-events: none; }
+.pdFeel small { display: block; font-size: 15px; font-weight: 700; opacity: .9; }
+.pdFeel.on { opacity: 1; transform: translate(-50%, 0) scale(1); } .pdFeel.top { color: #8dff6a; } .pdFeel.ok { color: #fff; } .pdFeel.bad { color: #ffb14a; } .pdFeel.fire { color: #ff8a2a; font-size: 38px; }
+.pdScore.s-boxe ~ .pdFeel { top: 15%; } .pdScore.s-boxe ~ .pdCall { top: 22%; }   /* au-dessus des têtes : le coup reste visible */
+.pdScore.s-bowling ~ .pdFeel { top: 12%; } .pdScore.s-bowling ~ .pdCall { top: 27%; }   /* au-dessus des quilles */
+.pdTuto { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(5,10,25,.72); z-index: 6; }
+.pdTuto .card { max-width: min(760px, 92vw); background: rgba(16,24,48,.96); border-radius: 16px; padding: 22px 26px; box-shadow: 0 10px 40px rgba(0,0,0,.5); text-align: center; }
+.pdTuto h2 { margin: 0 0 14px; }
+.pdTuto .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; font-size: 14px; }
+@media (max-width: 640px) { .pdTuto .steps { grid-template-columns: 1fr; } }
+.pdTuto .steps b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #ffd24a; color: #111; margin-right: 4px; }
+.pdTuto .demo { height: 110px; display: grid; place-items: center; }
+.pdTuto .btn { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #fff; background: #2f9e44; box-shadow: 0 5px 0 #1b5e28; }
+.pdTuto .d1 .btn { animation: pdHold 2s ease-in-out infinite; } .pdTuto .d3 .btn { animation: pdLet 2s infinite; }
+@keyframes pdHold { 0%, 15% { transform: none; box-shadow: 0 5px 0 #1b5e28; } 30%, 100% { transform: translateY(4px); box-shadow: 0 1px 0 #1b5e28, 0 0 0 5px #ffd24a; } }
+@keyframes pdLet { 0%, 45% { transform: translateY(4px); box-shadow: 0 1px 0 #1b5e28, 0 0 0 5px #ffd24a; } 55%, 100% { transform: none; box-shadow: 0 5px 0 #1b5e28, 0 0 0 5px #6dff6d; } }
+.pdTuto .ring { position: relative; width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 3px #fff inset; display: grid; place-items: center; }
+.pdTuto .ring i { position: absolute; inset: 0; border-radius: 50%; border: 4px solid #fff; animation: pdRing 2s ease-in infinite; }
+@keyframes pdRing { 0% { transform: scale(1.6); border-color: #fff; } 60% { border-color: #ffd24a; } 80%, 100% { transform: scale(1); border-color: #6dff6d; } }
+.pdTuto p { font-size: 14px; opacity: .85; margin: 14px 0; }
+.pdTuto[hidden] { display: none; }
+/* l'accueil et le salon */
+.pdMenu h2 { margin: 0; font-size: 34px; letter-spacing: 2px; }
+.pdBig { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.pdBig .pdGo { min-width: 220px; font-size: 22px; padding: 15px 34px; }
+.pdSmall { display: flex; gap: 18px; }
+.pdSmall button { background: none; border: 0; text-decoration: underline; opacity: .85; font-size: 15px; }
+.pdSub { margin: -6px 0 0; opacity: .8; max-width: 520px; text-align: center; font-size: 15px; }
+.pdMsg.big { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+.pdPlayers { display: flex; gap: 18px; align-items: center; }
+.pdPlayers i { font-style: normal; font-weight: 900; font-size: 22px; opacity: .7; }
+.pdPl { min-width: 200px; padding: 14px 18px; border-radius: 12px; background: rgba(8,16,34,.75); border: 2px solid rgba(255,255,255,.15); display: flex; flex-direction: column; gap: 4px; text-align: center; }
+.pdPl b { font-size: 19px; } .pdPl span { opacity: .8; font-size: 14px; }
+.pdPl.ok { border-color: #6dff6d; } .pdPl.ok span { color: #8dff6a; opacity: 1; font-weight: 700; }
+.pdEnd .who { font-size: 17px; } .pdEnd .who b { margin: 0 10px; font-size: 22px; color: #ffd24a; } .pdEnd .foot { opacity: .8; font-size: 14px; }
+.pdTuto .btn.g { border-radius: 10px; width: 64px; background: #555; box-shadow: 0 5px 0 #222; font-size: 18px; } .pdTuto .btn.f { border-radius: 10px; width: 64px; background: #ff6a1f; box-shadow: 0 5px 0 #8a3208; font-size: 18px; }
+/* la boxe : vie (rouge) et souffle (bleu) de chaque boxeur, la reprise et le temps */
+.pdBox { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: start; width: min(900px, calc(100vw - 60px)); }
+.pdBox .pl0, .pdBox .pl1 { display: flex; flex-direction: column; gap: 4px; }
+.pdBox .pl1 { grid-column: 3; align-items: flex-end; } .pdBox .rd { grid-column: 2; grid-row: 1; }
+.pdBox b { font-size: 17px; text-shadow: 0 1px 4px #000; }
+.pdScore .pdBox .hp, .pdScore .pdBox .en { padding: 0; min-width: 0; width: 100%; height: 14px; border-radius: 4px; background: rgba(0,0,0,.55); overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+.pdScore .pdBox .en { height: 6px; }
+.pdBox .hp i, .pdBox .en i { display: block; height: 100%; transition: width .15s; }
+.pdBox .hp i { background: linear-gradient(90deg, #ff4a3a, #ffd24a); } .pdBox .en i { background: #4ad6ff; }
+.pdBox .pl1 .hp i, .pdBox .pl1 .en i { margin-left: auto; }
+.pdBox .rd { background: rgba(10,22,48,.9); border-radius: 8px; padding: 6px 14px; text-align: center; font-size: 13px; }
+.pdBox .rd b { display: block; font-size: 24px; color: #ffd24a; }
+/* le bowling : la feuille de score */
+.pdBowl { border-collapse: collapse; background: rgba(10,22,48,.92); border-radius: 6px; overflow: hidden; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.pdBowl th, .pdBowl td { border: 1px solid rgba(255,255,255,.12); padding: 2px 6px; text-align: center; min-width: 34px; }
+.pdBowl th.n { text-align: left; min-width: 110px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdBowl td small { display: block; font-size: 12px; opacity: .85; min-height: 15px; } .pdBowl td b { display: block; font-size: 15px; min-height: 18px; }
+.pdBowl .gd { color: #ffc23a; font-size: 12px; } .pdBowl td.cur { background: rgba(255,210,74,.22); } .pdBowl td.tot { font-weight: 900; font-size: 18px; color: #ffd24a; }
+/* petits écrans */
+@media (max-height: 940px) { .pdMenu { gap: 10px; } .pdMenu h1 { font-size: 46px; } .pdSport { min-height: 110px; width: 170px; } .pdSport small { display: none; } .pdBig .pdGo { padding: 11px 26px; font-size: 19px; } }
+@media (max-width: 720px) { .pdSport { width: 140px; } .pdScore { left: 8px; top: 8px; font-size: 14px; } .pdBowl th, .pdBowl td { min-width: 22px; padding: 1px 3px; } .pdHint { white-space: normal; text-align: center; width: 90%; } .pdPlayers { flex-direction: column; } }
+[hidden] { display: none !important; }
+
+/* tirs au but : un rond par tir (vert : marqué, rouge : manqué) */
+.pdPk td { min-width: 26px; } .pdPk i.pk { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); vertical-align: middle; }
+.pdPk i.pk.in { background: #4be06a; border-color: #4be06a; box-shadow: 0 0 6px #4be06a; } .pdPk i.pk.out { background: #ff4a4a; border-color: #ff4a4a; }
+.pdScore.s-penalty { display: block; box-shadow: none; overflow: visible; }
+.pdScore.s-archery { display: block; box-shadow: none; overflow: visible; }
+.pdGf b.x { color: #ff7a6a; }
+.pdScore .pdCount span { display: inline-flex; align-items: center; }
+.pdCount { display: flex; gap: 10px; align-items: center; padding: 4px 8px 2px; font: 700 11px system-ui; color: #cfd8ff; }
+.pdCount i { display: inline-block; width: 7px; height: 7px; margin-left: 3px; border-radius: 50%; background: rgba(255,255,255,.2); }
+.pdCount i.on { background: #ffd24a; }
+.pdCount .dia { position: relative; width: 26px; height: 18px; }
+.pdCount .dia b { position: absolute; width: 7px; height: 7px; transform: rotate(45deg); background: rgba(255,255,255,.2); }
+.pdCount .dia b:nth-child(1) { left: 9px; top: 0; } .pdCount .dia b:nth-child(2) { left: 2px; top: 7px; } .pdCount .dia b:nth-child(3) { left: 16px; top: 7px; }
+.pdCount .dia b.on { background: #ffd24a; }
+.pdView canvas.pdMap { position: absolute; inset: 12px 12px auto auto; width: 75px; height: 165px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.35); opacity: .92; pointer-events: none; }
+@media (min-height: 700px) { .pdView canvas.pdMap { width: 110px; height: 242px; } }
+.pdPow.golf s { left: 90.9%; width: 9.1%; background: rgba(255,80,60,.45); box-shadow: 0 0 0 1px #ff6d5a inset; }
+.pdPow.golf em b { font-weight: 700; }
+.pdArc b.x, .pdSp b.x { color: #ffd83a; }
+.pdScore.s-sprint, .pdScore.s-baseball, .pdScore.s-swim, .pdScore.s-trap { display: block; box-shadow: none; overflow: visible; }
+/* tir à l'arc : la croix du viseur, fixe au centre */
+.pdCross { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 2px solid rgba(120,255,140,.9); opacity: 0; transition: opacity .2s; pointer-events: none; box-shadow: 0 0 8px rgba(0,0,0,.6); }
+.pdCross::before, .pdCross::after { content: ''; position: absolute; background: rgba(120,255,140,.95); }
+.pdCross::before { left: 50%; top: -14px; bottom: -14px; width: 2px; margin-left: -1px; } .pdCross::after { top: 50%; left: -14px; right: -14px; height: 2px; margin-top: -1px; }
+.pdCross.on { opacity: 1; }
+
+/* la natation : l'anneau du rythme et la bulle d'air */
+.pdSwim { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.pdSwim.on { opacity: 1; }
+.pdSwim .ring { position: relative; width: 64px; height: 64px; }
+.pdSwim .ring b { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 0 8px rgba(0,0,0,.5); transition: border-color .08s, box-shadow .08s; }
+.pdSwim .ring b::after { content: attr(data-arm); position: absolute; inset: 0; display: grid; place-items: center; font: 700 20px system-ui; color: #fff; text-shadow: 0 1px 4px #000; }
+.pdSwim .ring b.hot { border-color: #6dff6d; box-shadow: 0 0 16px #6dff6d; }
+.pdSwim .ring i { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #4ad6ff; }
+.pdSwim[data-k="top"] .ring b { border-color: #ffd24a; box-shadow: 0 0 22px #ffd24a; }
+.pdSwim[data-k="early"] .ring b, .pdSwim[data-k="arm"] .ring b { border-color: #ff6d5a; }
+.pdSwim .air { position: relative; width: 14px; height: 64px; border-radius: 8px; background: rgba(0,0,0,.45); box-shadow: 0 0 0 1px rgba(255,255,255,.25); overflow: hidden; }
+.pdSwim .air i { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, #4ad6ff, #c8f4ff); transition: height .1s; }
+.pdSwim.low .air i { background: #ff6d5a; animation: pdBlink .4s infinite alternate; }
+@keyframes pdBlink { to { opacity: .35; } }
+.pdSwim .tempo { display: flex; flex-direction: column; gap: 3px; }
+.pdSwim .tempo span { font: 700 12px system-ui; padding: 2px 8px; border-radius: 6px; background: rgba(0,0,0,.45); color: rgba(255,255,255,.55); }
+.pdSwim .tempo span.on { background: #4ad6ff; color: #04202b; }
+.pdSwim .tempo span:nth-child(3).on { background: #ffb02e; }
+.pdSwim.glide .air::after { content: ''; position: absolute; left: 0; right: 0; bottom: 42%; height: 12%; background: rgba(109,255,109,.55); }
+.pdSwim.glide .air i { background: linear-gradient(0deg, #fff, #c8f4ff); }
+.pdSwim.surf .air { box-shadow: 0 0 0 2px #6dff6d, 0 0 12px #6dff6d; }
+.pdSwim em { position: absolute; left: 50%; top: -26px; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 14px; font-weight: 700; text-shadow: 0 1px 4px #000; }
+
+/* le tir au pigeon : les doublés et le barrage dans la feuille de score */
+.pdArc td.dbl { background: rgba(255,140,40,.12); }
+.pdArc td.sd { background: rgba(255,60,60,.14); }
+
+/* l'escrime : la lampe de chaque tireur dans le score */
+.pdFen .fl { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.pdFen .fl.r { background: #ff4a3a; } .pdFen .fl.g { background: #3aff6a; }
+
+/* le saut en longueur : la jauge d'angle en arc */
+.pdArcG { position: absolute; left: 50%; bottom: 26px; width: 150px; transform: translateX(-50%); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.pdArcG.on { opacity: 1; }
+.pdArcG svg { width: 100%; display: block; overflow: visible; }
+.pdArcG path { fill: none; stroke-width: 9; stroke-linecap: round; }
+.pdArcG .bg { stroke: rgba(0,0,0,.45); } .pdArcG .ok { stroke: rgba(110,255,110,.7); } .pdArcG .top { stroke: #ffd24a; }
+.pdArcG .nd { stroke: #fff; stroke-width: 3.5; stroke-linecap: round; filter: drop-shadow(0 0 2px #000); }
+.pdArcG.hot .nd { stroke: #6dff6d; }
+.pdArcG em { position: absolute; left: 50%; top: -22px; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 14px; font-weight: 700; text-shadow: 0 1px 4px #000; }
+
+/* les fléchettes : la jauge de force verticale, le vert au milieu */
+.pdDart { position: absolute; right: 22px; top: 50%; width: 16px; height: 180px; transform: translateY(-50%); border-radius: 9px; background: rgba(0,0,0,.5); box-shadow: 0 0 0 1px rgba(255,255,255,.25); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.pdDart.on { opacity: 1; }
+.pdDart s { position: absolute; left: 0; right: 0; top: 44%; height: 12%; background: rgba(110,255,110,.45); box-shadow: 0 0 0 1px #6dff6d inset; }
+.pdDart i { position: absolute; left: -5px; right: -5px; height: 5px; margin-bottom: -2px; border-radius: 3px; background: #fff; box-shadow: 0 0 6px #000; }
+.pdDart.hot i { background: #6dff6d; }
+.pdDart em { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-style: normal; font-size: 14px; font-weight: 700; text-shadow: 0 1px 4px #000; }
+.pdDt td b { margin: 0 2px; color: #ffd83a; }
+.pdDt td { white-space: nowrap; }
+
+/* le sumo : mon souffle et l'équilibre de l'autre, en haut au milieu */
+.pdSumo { position: absolute; left: 50%; bottom: 90px; transform: translateX(-50%); display: flex; gap: 22px; align-items: flex-end; opacity: 0; transition: opacity .2s; pointer-events: none; font-size: 12px; font-weight: 700; text-shadow: 0 1px 3px #000; }
+.pdSumo.on { opacity: 1; }
+.pdSumo label { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.pdSumo b { position: relative; display: block; width: 150px; height: 10px; border-radius: 5px; background: rgba(0,0,0,.5); box-shadow: 0 0 0 1px rgba(255,255,255,.25); overflow: hidden; }
+.pdSumo i { position: absolute; left: 0; top: 0; bottom: 0; background: #5fd0ff; transition: width .08s; }
+.pdSumo i.low { background: #ff6a4a; }
+.pdSumo i.bl { background: #ffd24a; }
+.pdSumo.open i.bl { background: #6dff6d; }
+.pdSumo s { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff; }
+.pdSumo em { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 16px; color: #fff; }
+.pdSumo.open em { color: #6dff6d; }
+
+/* le curling : la maison vue du dessus, la bande de force à côté */
+.pdCurl { position: absolute; right: 16px; top: 76px; display: none; pointer-events: none; }
+.pdCurl.on { display: block; }
+.pdCurl svg { width: 150px; height: 150px; border-radius: 10px; background: #eef3f7; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.pdCurl .wb { position: absolute; left: -30px; top: 0; width: 16px; height: 150px; border-radius: 4px; background: rgba(238,243,247,.9); opacity: 0; transition: opacity .15s; }
+.pdCurl .wb.on { opacity: 1; }
+.pdCurl .wb .h { position: absolute; left: 0; right: 0; background: #2a62c9; opacity: .8; }
+.pdCurl .wb .p { position: absolute; left: -5px; right: -5px; height: 4px; margin-top: -2px; background: #111; border-radius: 2px; box-shadow: 0 0 0 1px #fff; }
+.pdCurl .wb span { position: absolute; right: 22px; top: 50%; white-space: nowrap; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px #000; }
+.pdCurl em { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 18px; font-weight: 800; color: #fff; text-shadow: 0 1px 4px #000; }
+
+/* saut en longueur : la bande d'élan */
+.pdLj { position: absolute; left: 50%; bottom: 128px; width: min(440px, 80vw); transform: translateX(-50%); opacity: 0; transition: opacity .2s; pointer-events: none; text-align: center; }
+.pdLj.on { opacity: 1; }
+.pdLj .tr { position: relative; height: 16px; border-radius: 8px; background: rgba(150,45,35,.85); box-shadow: 0 2px 8px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.35); overflow: hidden; }
+.pdLj[data-k="air"] .tr, .pdLj[data-k="bad"] .tr { background: rgba(214,180,120,.85); }
+.pdLj s { position: absolute; top: 0; bottom: 0; }
+.pdLj .z { background: rgba(110,255,110,.85); } .pdLj .b { width: 5px; margin-left: -2px; background: #fff; } .pdLj .f { background: rgba(255,40,40,.75); }
+.pdLj i { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #ffd24a; border: 2px solid #111; }
+.pdLj[data-k="go"] i { background: #6dff6d; transform: scale(1.35); } .pdLj[data-k="hold"] i { background: #fff; } .pdLj[data-k="bad"] i { background: #ff5a4a; }
+.pdLj em { display: block; margin-top: 6px; font-style: normal; font-size: 15px; font-weight: 800; text-shadow: 0 1px 4px #000; }
+.pdLj[data-k="go"] em { color: #6dff6d; }
+.pdSumo.warn em { color: #ff5a4a; font-size: 20px; animation: pdWarn .35s ease-in-out infinite alternate; }
+@keyframes pdWarn { to { transform: translateX(-50%) scale(1.12); } }
+/* l'accueil : les sports à gauche (filtrés par famille), la fiche du sport choisi à droite */
+.pdHome { display: flex; gap: 22px; align-items: flex-start; width: min(1120px, calc(100% - 32px)); }
+.pdLeft { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.pdCats { display: flex; flex-wrap: wrap; gap: 8px; }
+.pdCats button { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,16,32,.55); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; gap: 7px; align-items: center; }
+.pdCats button b { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,.14); }
+.pdCats button.on { background: #ffd24a; color: #1a1406; border-color: #ffd24a; } .pdCats button.on b { background: rgba(0,0,0,.15); }
+.pdHome .pdSports { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.pdHome .pdSports.small .pdSport { width: auto; min-height: 92px; background: rgba(10,16,32,.55); backdrop-filter: blur(4px); }
+.pdHome .pdSport:hover { border-color: rgba(255,210,74,.6); }
+.pdSport:focus-visible, .pdCats button:focus-visible, .pdSeg button:focus-visible, .pdGo:focus-visible { outline: 3px solid #5fd0ff; outline-offset: 2px; }
+.pdCard { flex: 0 0 340px; display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border-radius: 16px; background: rgba(8,14,30,.78); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 40px rgba(0,0,0,.45); backdrop-filter: blur(8px); }
+.pdCard .hd { display: flex; align-items: center; gap: 12px; } .pdCard .hd svg { width: 40px; height: 40px; color: #ffd24a; flex: none; }
+.pdCard h3 { margin: 0; font-size: 26px; }
+.pdCard p { margin: 0; line-height: 1.4; opacity: .9; }
+.pdCard .keys { font-size: 13.5px; opacity: .8; } .pdCard .keys kbd { font-size: 12px; }
+.pdCard .pdRows { grid-template-columns: 1fr; gap: 6px; justify-items: start; padding: 10px 0 0; background: none; border: 0; box-shadow: none; }
+.pdCard .pdBig { flex-direction: column; } .pdCard .pdBig .pdGo { width: 100%; }
+.pdCard .pdSmall { justify-content: center; }
+@media (max-width: 760px) { .pdHome { flex-direction: column; align-items: stretch; } .pdCard { flex: none; position: sticky; bottom: 0; } .pdCard .keys { display: none; } }
+@media (max-width: 1000px) { .pdCard { flex-basis: 300px; padding: 14px; } }
+/* le billard : la force (la queue qui recule), l'effet (le point sur la blanche), le conseil ; les billes qui restent dans le score */
+.pdPool { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: none; align-items: center; gap: 14px; pointer-events: none; }
+.pdPool.on { display: flex; }
+.pdPool .pw { width: 220px; height: 14px; border-radius: 7px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.35); overflow: hidden; }
+.pdPool .pw i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #6fd36f, #ffd24a 60%, #ff5a3c); }
+.pdPool .sp { position: relative; width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #d9d6cc); box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.pdPool .sp b { position: absolute; left: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: #1b5aa6; transition: top .15s; }
+.pdPool em { font-style: normal; font-size: 15px; color: #fff; text-shadow: 0 1px 4px #000; white-space: nowrap; }
+.pdPl .pdBalls { text-align: left; min-width: 150px; }
+.pdPl .pdBalls i { display: inline-block; width: 17px; height: 17px; margin: 0 1px; border-radius: 50%; font: bold 9px/17px Arial; font-style: normal; text-align: center; color: #111; background: radial-gradient(circle, #fff 0 4.5px, var(--c) 5px); }
+.pdPl .pdBalls i.st { background: radial-gradient(circle, #fff 0 4.5px, var(--c) 5px 99%), linear-gradient(#fff 0 22%, var(--c) 22% 78%, #fff 78%); background-blend-mode: normal; }
+.pdPl .pdBalls span { opacity: .7; font-size: 12px; }
+@media (max-width: 760px) { .pdPool .pw { width: 130px; } .pdPool em { font-size: 13px; white-space: normal; max-width: 46vw; } }
+/* la pétanque : les quatre coups, l'arc du balancier (le vert en bas), le conseil ; les boules qui restent */
+.pdPet { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.pdPet.on { display: flex; }
+.pdPet .sh { display: flex; gap: 4px; }
+.pdPet .sh span { padding: 3px 9px; border-radius: 12px; font-size: 13px; background: rgba(0,0,0,.5); color: #ddd; border: 1px solid rgba(255,255,255,.2); }
+.pdPet .sh span.on { background: #ffd24a; color: #222; font-weight: bold; }
+.pdPet .arc { position: relative; width: 150px; height: 78px; overflow: hidden; }
+.pdPet .arc::before { content: ''; position: absolute; left: 0; top: -75px; width: 144px; height: 144px; border-radius: 50%; border: 3px solid rgba(255,255,255,.55); border-top-color: transparent; background: rgba(0,0,0,.35); }
+.pdPet .arc .g { position: absolute; left: 63px; top: 60px; width: 24px; height: 14px; border-radius: 0 0 12px 12px; background: #4fd04f; }
+.pdPet .arc b { position: absolute; left: 74px; top: 0; width: 3px; height: 72px; background: #fff; border-radius: 2px; transform-origin: 50% 0; box-shadow: 0 0 4px #000; }
+.pdPet .arc b::after { content: ''; position: absolute; left: -6px; bottom: -6px; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #8a8d92); }
+.pdPet .arc b.back { opacity: .55; }
+.pdPet em { font-style: normal; font-size: 15px; color: #fff; text-shadow: 0 1px 4px #000; }
+.pdPt .pdBoules { letter-spacing: 2px; font-size: 15px; } .pdPt .pdBoules s { opacity: .25; text-decoration: none; } .pdPt .b0 { color: #d7dade; } .pdPt .b1 { color: #555; text-shadow: 0 0 2px #aaa; }
+.pdPt .pdGoal { font-size: 12px; opacity: .8; }
+/* le plongeon : le choix du saut, la planche qui plie (appuyer en bas), le cadran du corps (vert : tête en bas) */
+.pdDive { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; color: #fff; }
+.pdDive.on { display: flex; }
+.pdDive > div { display: none; }
+.pdDive.pick .pick, .pdDive.run .pick { display: flex; flex-direction: column; gap: 4px; }
+.pdDive.run .pick small { display: none; }
+.pdDive.run .pick div:not(.on) { display: none; }
+.pdDive .pick div { padding: 5px 12px; border-radius: 8px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.2); font-size: 15px; }
+.pdDive .pick div.on { background: #ffd24a; color: #222; }
+.pdDive .pick b { font-family: monospace; margin-right: 6px; } .pdDive .pick i { font-style: normal; opacity: .8; margin-left: 6px; }
+.pdDive .pick small { text-align: center; opacity: .8; }
+.pdDive.dip .dip { display: block; position: relative; width: 22px; height: 120px; border-radius: 11px; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.4); }
+.pdDive .dip .g { position: absolute; left: 0; right: 0; top: 66%; height: 22%; background: #4fd04f; border-radius: 4px; }
+.pdDive .dip b { position: absolute; left: -5px; right: -5px; height: 6px; margin-top: -3px; background: #fff; border-radius: 3px; box-shadow: 0 0 4px #000; }
+.pdDive.air .dial { display: block; position: relative; width: 120px; height: 120px; border-radius: 50%; background: rgba(0,0,0,.45); border: 2px solid rgba(255,255,255,.5); }
+.pdDive .dial .tgt { position: absolute; left: 50%; bottom: -2px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: #4fd04f; opacity: .85; }
+.pdDive .dial b { position: absolute; left: 50%; top: 50%; width: 4px; height: 52px; margin: -52px 0 0 -2px; transform-origin: 50% 100%; border-radius: 2px; }
+.pdDive .dial .nd { background: #fff; box-shadow: 0 0 4px #000; }
+.pdDive .dial .gh { background: rgba(200,200,200,.6); } .pdDive .dial .gh.ok { background: #4fd04f; }
+.pdDive .dial span { position: absolute; left: 0; right: 0; top: 50%; margin-top: 14px; text-align: center; font-size: 13px; }
+.pdDive em { font-style: normal; font-size: 15px; text-shadow: 0 1px 4px #000; }
+
+.pdHoops { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; color: #fff; }
+.pdHoops.on { display: flex; }
+.pdHoops .racks { display: flex; gap: 12px; }
+.pdHoops .racks span { display: flex; gap: 3px; }
+.pdHoops .racks i { width: 12px; height: 12px; border-radius: 50%; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.45); }
+.pdHoops .racks i.m { border-color: #ffd24a; }
+.pdHoops .racks i.ok { background: #4fd04f; } .pdHoops .racks i.ko { background: #e04848; }
+.pdHoops .racks i.ok.m { background: radial-gradient(circle, #fff 0 25%, #4fd04f 30%); }
+.pdHoops .jump { position: absolute; right: -150px; bottom: 0; width: 14px; height: 130px; border-radius: 7px; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.3); visibility: hidden; }
+.pdHoops.shoot .jump { visibility: visible; }
+.pdHoops .jump .g { position: absolute; left: 0; right: 0; top: 0; height: 9%; border-radius: 7px 7px 0 0; background: #4fd04f; opacity: .85; }
+.pdHoops .jump b { position: absolute; left: -4px; width: 22px; height: 4px; margin-bottom: -2px; background: #fff; border-radius: 2px; box-shadow: 0 0 4px #000; }
+.pdHoops .jump b.down { background: #ffb14a; }
+.pdHoops em { font-style: normal; font-size: 15px; text-shadow: 0 1px 4px #000; }
+
+/* ping-pong : la consigne du service */
+.pdPing { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); display: none; pointer-events: none; color: #fff; }
+.pdPing.on { display: block; }
+.pdPing em { font-style: normal; font-size: 14px; background: rgba(8,10,16,.72); padding: 6px 12px; border-radius: 8px; }
+/* slalom : le chrono, la vitesse, la porte, l'écart */
+.pdSki { position: fixed; right: 24px; top: 80px; display: none; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+.pdSki.on { display: flex; }
+.pdSki .tm { font-size: 34px; font-variant-numeric: tabular-nums; }
+.pdSki .sp, .pdSki .gt { font-size: 15px; opacity: .9; }
+.pdSki .dif { font-size: 20px; font-variant-numeric: tabular-nums; }
+.pdSki .dif.ok { color: #5ef08a; } .pdSki .dif.ko { color: #ff6b5e; }
+/* marteau : le cadran vu de dessus, les quatre tours */
+.pdHam { position: fixed; right: 30px; bottom: 60px; display: none; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; color: #fff; }
+.pdHam.on { display: flex; }
+.pdHam svg { width: 150px; height: 150px; }
+.pdHam .bg { fill: rgba(8,10,16,.55); stroke: rgba(255,255,255,.35); stroke-width: 3; }
+.pdHam .low { fill: none; stroke: #43e07a; stroke-width: 9; stroke-linecap: round; }
+.pdHam .rel { fill: none; stroke: #ff9a2e; stroke-width: 9; stroke-linecap: round; opacity: .25; }
+.pdHam.last .rel { opacity: 1; } .pdHam.last .low { opacity: .2; }
+.pdHam .dot { fill: #f2d24b; stroke: #222; stroke-width: 1.5; } .pdHam .mid { fill: #fff; }
+.pdHam .q { display: flex; gap: 6px; } .pdHam .q i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.25); }
+.pdHam .q i.p { background: #43e07a; } .pdHam .q i.g { background: #f2d24b; } .pdHam .q i.b { background: #ff6b5e; }
+.pdHam em { font-style: normal; font-size: 14px; background: rgba(8,10,16,.72); padding: 5px 10px; border-radius: 8px; }
+/* saut à ski : le vent, l'équilibre dans l'élan (barre), la posture en vol (barre verticale) */
+.pdJump { position: fixed; right: 26px; top: 80px; display: none; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+.pdJump.on { display: flex; }
+.pdJump .wd { font-size: 16px; background: rgba(8,10,16,.6); padding: 4px 10px; border-radius: 8px; } .pdJump .wd.ok { color: #5ef08a; } .pdJump .wd.ko { color: #ff8a7e; }
+.pdJump .bal, .pdJump .pos { display: none; position: relative; background: rgba(8,10,16,.6); border: 2px solid rgba(255,255,255,.4); border-radius: 8px; }
+.pdJump.b .bal { display: block; width: 220px; height: 22px; background: linear-gradient(90deg, rgba(255,107,94,.5), rgba(242,210,75,.35) 25%, rgba(67,224,122,.45) 40% 60%, rgba(242,210,75,.35) 75%, rgba(255,107,94,.5)); }
+.pdJump .bal i { position: absolute; top: -4px; width: 4px; height: 26px; margin-left: -2px; background: #fff; border-radius: 2px; }
+.pdJump.p .pos { display: block; width: 26px; height: 170px; }
+.pdJump .pos b { position: absolute; left: 0; right: 0; background: rgba(67,224,122,.55); }
+.pdJump .pos i { position: absolute; left: -5px; right: -5px; height: 4px; margin-bottom: -2px; background: #fff; border-radius: 2px; }
+.pdJump i.r { background: #ff6b5e; } .pdJump i.y { background: #f2d24b; }
+.pdJump em { font-style: normal; font-size: 15px; background: rgba(8,10,16,.72); padding: 5px 10px; border-radius: 8px; } .pdJump em:empty { display: none; }
+/* vitesse sur piste : la vitesse, la réserve (batterie), l'aspiration, le tour, l'écart, l'attaque */
+.pdCyc { position: fixed; right: 24px; top: 80px; display: none; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+.pdCyc.on { display: flex; }
+.pdCyc .sp { font-size: 32px; font-variant-numeric: tabular-nums; }
+.pdCyc .bat { position: relative; width: 170px; height: 20px; border: 2px solid rgba(255,255,255,.7); border-radius: 5px; background: rgba(8,10,16,.55); }
+.pdCyc .bat::after { content: ''; position: absolute; right: -7px; top: 4px; width: 4px; height: 8px; background: rgba(255,255,255,.7); border-radius: 0 2px 2px 0; }
+.pdCyc .bat i { position: absolute; left: 2px; top: 2px; bottom: 2px; max-width: calc(100% - 4px); border-radius: 2px; background: #43e07a; } .pdCyc .bat i.y { background: #f2d24b; } .pdCyc .bat i.r { background: #ff6b5e; }
+.pdCyc .dr { font-size: 14px; padding: 2px 9px; border-radius: 8px; background: rgba(8,10,16,.5); opacity: .35; } .pdCyc.asp .dr { opacity: 1; background: rgba(60,150,255,.75); }
+.pdCyc .lap { font-size: 18px; font-variant-numeric: tabular-nums; } .pdCyc .gap { font-size: 18px; font-variant-numeric: tabular-nums; } .pdCyc .gap.ok { color: #5ef08a; } .pdCyc .gap.ko { color: #ff8a7e; }
+.pdCyc .jp { font-size: 14px; background: rgba(255,154,46,.8); padding: 3px 9px; border-radius: 8px; } .pdCyc .jp.used { background: rgba(8,10,16,.5); opacity: .7; }
+.pdCyc em { font-style: normal; font-size: 15px; background: rgba(8,10,16,.72); padding: 5px 10px; border-radius: 8px; } .pdCyc em:empty { display: none; }
+
+/* l'accueil du jeu : le titre et les entrées à gauche, la salle en 3D derrière */
+.pdMenu.main { backdrop-filter: none; align-items: flex-start; justify-content: center; padding-left: max(24px, 7vw); background: linear-gradient(90deg, rgba(4,8,18,.88) 0%, rgba(4,8,18,.6) 32%, rgba(4,8,18,0) 62%); }
+.pdMain { display: flex; flex-direction: column; gap: 14px; }
+.pdMain nav, .pdLast, .pdMain .pdMsg { width: min(400px, calc(100vw - 48px)); }
+.pdMain h1 { font-size: 84px; letter-spacing: 14px; line-height: 1; white-space: nowrap; }
+.pdMain .sub { margin: 0 0 14px; }
+.pdMain nav { display: flex; flex-direction: column; gap: 10px; }
+.pdItem { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 14px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(10,16,32,.6); color: #fff; backdrop-filter: blur(6px); transition: transform .12s, border-color .12s, background .12s; }
+.pdItem b { font-size: 22px; font-weight: 800; letter-spacing: .5px; } .pdItem small { font-size: 13px; opacity: .75; font-weight: 500; letter-spacing: 0; }
+.pdItem:hover, .pdItem:focus-visible { transform: translateX(8px); border-color: #ffd24a; background: rgba(20,28,52,.8); }
+.pdItem.pdGo { padding: 18px 22px; background: linear-gradient(180deg, #ffe17a, #ffbf1f); color: #1a1200; border: 0; } .pdItem.pdGo b { font-size: 28px; } .pdItem.pdGo small { color: #3a2a00; opacity: .85; }
+.pdItem.pdGo:hover, .pdItem.pdGo:focus-visible { background: linear-gradient(180deg, #fff0a8, #ffc93a); }
+.pdLast { margin: 6px 0 0; font-size: 13px; opacity: .7; }
+.pdTop { display: flex; align-items: center; gap: 16px; width: min(1120px, calc(100% - 32px)); }
+@media (max-height: 700px) { .pdMain h1 { font-size: 56px; } .pdItem { padding: 10px 16px; } .pdItem.pdGo { padding: 12px 18px; } .pdItem small { display: none; } }
+@media (max-width: 760px) { .pdMenu.main { padding-left: 0; align-items: center; background: rgba(4,8,18,.7); } .pdMain h1 { font-size: 56px; letter-spacing: 8px; } }
+
+/* Les Jeux */
+.pdCups { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.pdCupB { width: 230px; min-height: 120px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: left; padding: 16px; border-radius: 14px; color: #fff; border: 2px solid; background: rgba(10,16,32,.7); position: relative; }
+.pdCupB b { font-size: 22px; } .pdCupB small { opacity: .8; } .pdCupB i { position: absolute; right: 12px; top: 12px; font-style: normal; font-size: 12px; background: #3fbf5a; color: #041; padding: 2px 8px; border-radius: 8px; font-weight: 700; }
+.pdCupB.bronze { border-color: #c98048; } .pdCupB.argent { border-color: #c9ced6; } .pdCupB.or { border-color: #ffc83a; }
+.pdCupB:disabled { opacity: .45; } .pdCupB:not(:disabled):hover, .pdCupB:focus-visible { background: rgba(26,34,60,.85); transform: translateY(-3px); }
+.pdCupRun { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; width: min(1000px, calc(100% - 32px)); }
+.pdCupRun .pdCard { flex: 1 1 380px; }
+.pdStand { width: 100%; border-collapse: collapse; } .pdStand td { padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,.08); } .pdStand td:first-child { width: 26px; opacity: .7; }
+.pdStand td:last-child { text-align: right; } .pdStand tr.me td { color: #ffd24a; font-weight: 700; }
+.pdEvs { display: flex; gap: 8px; } .pdEvs span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); font-size: 11px; text-align: center; }
+.pdEvs svg { width: 24px; height: 24px; } .pdEvs .now { border-color: #ffd24a; color: #ffd24a; } .pdEvs .won { border-color: #3fbf5a; } .pdEvs .lost { opacity: .55; } .pdEvs .draw { border-color: #8fa0c0; }
+.pdMenu.cer { backdrop-filter: none; justify-content: flex-end; padding-bottom: 28px; background: linear-gradient(0deg, rgba(4,8,18,.9), rgba(4,8,18,0) 45%); }
+.pdCer { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; } .pdCer .big { margin: 0; font-size: 26px; font-weight: 800; color: #ffd24a; }
+.pdPod { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; font-size: 18px; } .pdPod small { opacity: .7; margin-left: 4px; }
+@media (max-height: 760px) { .pdMain nav { gap: 6px; } .pdItem { padding: 9px 16px; } .pdItem b { font-size: 19px; } .pdItem.pdGo { padding: 11px 18px; } .pdItem.pdGo b { font-size: 23px; } }
+
+/* les défis */
+.pdStars { font-style: normal; color: #ffd24a; font-size: 12px; letter-spacing: 1px; } .pdStars i { font-style: normal; color: rgba(255,255,255,.2); }
+.pdDefs { display: flex; flex-direction: column; gap: 10px; width: min(620px, calc(100% - 32px)); }
+.pdDefB { display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(10,16,32,.72); color: #fff; }
+.pdDefB b { font-size: 26px; color: rgba(255,255,255,.35); width: 30px; } .pdDefB.done b { color: #ffd24a; }
+.pdDefB span { display: flex; flex-direction: column; gap: 3px; font-size: 17px; font-weight: 700; } .pdDefB small { font-size: 12.5px; font-weight: 500; opacity: .7; }
+.pdDefB:hover, .pdDefB:focus-visible { border-color: #ffd24a; transform: translateX(6px); }
+.pdDefi { margin: 4px 0 8px; padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.08); font-weight: 800; font-size: 18px; display: flex; flex-direction: column; gap: 2px; }
+.pdDefi.ok { background: rgba(255,200,60,.18); color: #ffd24a; } .pdDefi small { font-weight: 500; font-size: 13px; color: #fff; opacity: .8; }
+
+/* le vestiaire */
+.pdVest { display: flex; flex-direction: column; gap: 14px; width: min(760px, calc(100% - 32px)); }
+.pdTabs { display: flex; gap: 8px; flex-wrap: wrap; } .pdTabs button { padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(10,16,32,.7); color: #fff; font-weight: 700; font-size: 15px; }
+.pdTabs button.on { background: linear-gradient(180deg, #ffd96a, #f0a91f); color: #1a1205; border-color: transparent; }
+.pdSw { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.pdSwB { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; border-radius: 12px; border: 2px solid rgba(255,255,255,.12); background: rgba(10,16,32,.72); color: #fff; font-weight: 700; font-size: 13.5px; }
+.pdSwB i { width: 54px; height: 54px; border-radius: 50%; box-shadow: inset 0 -6px 12px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.4); border: 2px solid rgba(255,255,255,.25); }
+.pdSwB small { font-size: 11.5px; font-weight: 600; color: #ffd24a; }
+.pdSwB.on { border-color: #ffd24a; box-shadow: 0 0 0 3px rgba(255,210,74,.25); } .pdSwB:not(.lock):hover, .pdSwB:not(.lock):focus-visible { border-color: #ffd24a; transform: translateY(-2px); }
+.pdSwB.lock { opacity: .7; cursor: default; } .pdSwB.lock i { filter: saturate(.6) brightness(.6); }
+@media (max-height: 700px) { .pdSw { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); } .pdSwB i { width: 40px; height: 40px; } }
+
+.pdPurse { margin-left: auto; display: flex; gap: 10px; } .pdPurse b { padding: 7px 14px; border-radius: 999px; background: rgba(10,16,32,.75); border: 1px solid rgba(255,210,74,.35); color: #ffd24a; font-size: 16px; }
+.pdPurse b.co, .pdSwB small.pr { color: #ffc23a; } .pdPurse b.co::first-letter, .pdSwB small.pr { text-shadow: 0 0 6px rgba(255,180,40,.5); }
+.pdSwB.buy i { filter: brightness(.85); } .pdSwB.ask { border-color: #ffc23a; background: rgba(60,40,5,.85); }
+.pdH3 { margin: 4px 0 -4px; font-size: 15px; font-weight: 800; color: #fff; opacity: .85; }
+.pdVest { max-height: calc(100vh - 150px); overflow-y: auto; padding-right: 4px; }
+.pdGain { margin: 2px 0 8px; font-weight: 800; font-size: 17px; color: #ffc23a; }
+
+.pdMenu.vest { backdrop-filter: none; align-items: flex-start; padding-left: max(16px, 3vw); background: linear-gradient(90deg, rgba(4,8,18,.92) 0%, rgba(4,8,18,.75) 50%, rgba(4,8,18,0) 66%); }
+.pdMenu.vest .pdTop, .pdMenu.vest .pdVest { width: min(640px, 58vw); }
+@media (max-width: 700px) { .pdMenu.vest .pdTop, .pdMenu.vest .pdVest { width: calc(100% - 24px); } }
+/* la saison */
+.pdSeaIn { max-width: 640px; } .pdSeaIn p { line-height: 1.5; }
+.pdSeaSt { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; } .pdSeaSt small { opacity: .75; }
+.pdFat { display: inline-block; vertical-align: middle; width: 120px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; margin-left: 6px; }
+.pdFat > i { display: block; height: 100%; background: #6fd08a; } .pdFat > i.hot { background: #ff7a4a; }
+.pdSpons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 10px; } .pdSpons span { display: flex; flex-direction: column; padding: 6px 8px; border-radius: 8px; background: rgba(255,255,255,.05); opacity: .55; }
+.pdSpons span.on { opacity: 1; border: 1px solid #ffd24a; } .pdSpons small { opacity: .8; }
+.pdDraw { margin: 6px 0; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.05); line-height: 1.7; } .pdDraw .me { color: #ffd24a; font-weight: 700; } .pdDraw i { opacity: .5; margin: 0 6px; }
+.pdStand tr.riv td { color: #ff9a6a; } .pdStand tr.gap td { text-align: center; opacity: .5; padding: 2px; } .pdStand small { opacity: .7; }
+.pdCal { flex-wrap: wrap; margin-top: 10px; } .pdCal span { flex: 0 0 calc(10% - 8px); padding: 5px 2px; } .pdCal svg { width: 18px; height: 18px; } .pdCal .t2 { box-shadow: inset 0 -3px 0 #ffd24a; } .pdCal .t1 { box-shadow: inset 0 -3px 0 #9ab0d8; }
+.pdBil { max-width: 460px; margin: 10px auto; }
+.pdBil td:first-child { width: auto; opacity: .85; text-align: left; } .pdBil td { padding: 5px 8px; }
