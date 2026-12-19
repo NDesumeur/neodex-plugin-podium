@@ -1,0 +1,9 @@
+{
+  "pluginId": "neodex.podium",
+  "repo": "NDesumeur/neodex-plugin-podium",
+  "version": "1.0.0",
+  "sha256": "eaddf499549f59d16be20e7315396708589037c3fcab8bce16fc3d152dc2cdba",
+  "approvedAt": "2026-12-19T00:44:07.376Z",
+  "neobase": ">=4.4.0",
+  "signature": "kIfIinncsMU6NRA9KCae7X/wZSl23nzEjQ2tuXz38QjCcr+CK2n8ceAAwT5R8hEIJZeUOyJt7TsaHPohlcc7Cg=="
+}
