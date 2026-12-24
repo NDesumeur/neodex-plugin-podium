@@ -75,7 +75,7 @@ export function makePitch(st, qual) {
   const adT = new DynamicTexture('pitchAd', { width: 2048, height: 128 }, scene, true), ac = adT.getContext();
   ['#0b3a7a', '#7a0b1e', '#0b5a33', '#141414'].forEach((col, k) => { ac.fillStyle = col; ac.fillRect(k * 512, 0, 512, 128); });
   ac.font = 'bold 70px Arial, sans-serif'; ac.textBaseline = 'middle'; ac.textAlign = 'center';
-  ['PODIUM', 'NeoDex', 'PODIUM CUP', 'NeoDex'].forEach((w, k) => { ac.fillStyle = k % 2 ? '#ffd24a' : '#ffffff'; ac.fillText(w, k * 512 + 256, 68); });
+  ['ZINGI', 'NeoDex', 'ZINGI CUP', 'NeoDex'].forEach((w, k) => { ac.fillStyle = k % 2 ? '#ffd24a' : '#ffffff'; ac.fillText(w, k * 512 + 256, 68); });
   adT.update(true); adT.wrapU = Texture.WRAP_ADDRESSMODE;
   const adM = pbr('pitchAdM', [1, 1, 1], 0.45); adM.albedoTexture = adT; adM.emissiveTexture = adT; adM.emissiveColor = new Color3(0.55, 0.55, 0.55);
   const boards = [];

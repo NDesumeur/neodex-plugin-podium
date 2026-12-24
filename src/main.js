@@ -1,4 +1,4 @@
-// Podium : des sports en 3D à deux, contre l'ordinateur ou entre amis en ligne. Le point d'entrée du plugin : la scène, le menu,
+// Zingi Sports : des sports en 3D à deux, contre l'ordinateur ou entre amis en ligne. Le point d'entrée du plugin : la scène, le menu,
 // le salon entre amis, les commandes, la boucle à 60 images fixes. Chaque sport a sa simulation (src/<sport>/sim.js) et son écran
 // (src/<sport>/view.js) ; ce fichier les branche et s'occupe de tout ce qui est commun.
 import { Vector3, Color3, Color4 } from '@babylonjs/core/Maths/math.js';
@@ -100,7 +100,7 @@ export default async function (ctx) {
   const view = ctx.view || document.body, tr = ctx.t || (s => s), host = ctx.host;
   host?.addStyle ? host.addStyle(CSS) : document.head.appendChild(Object.assign(document.createElement('style'), { textContent: CSS }));
   view.classList.add('pdView');
-  view.innerHTML = `<canvas id="pdCv" tabindex="0" aria-label="Podium"></canvas>
+  view.innerHTML = `<canvas id="pdCv" tabindex="0" aria-label="Zingi Sports"></canvas>
   <div class="pdLayer">
     <div class="pdScore" id="pdScore" hidden></div>
     <div class="pdCall" id="pdCall"></div>
@@ -451,7 +451,7 @@ export default async function (ctx) {
     if (screen === 'home') {
       // l'écran d'accueil du jeu : le titre et quatre entrées à gauche, la salle du dernier sport joué vit derrière
       const item = (id, t, d, cls = '') => `<button class="pdItem ${cls}" id="${id}"><b>${esc(tr(t))}</b><small>${esc(tr(d))}</small></button>`;
-      M.innerHTML = `<div class="pdMain"><h1>PODIUM</h1><p class="sub">${esc(tr('Sports à deux'))} · ${SPORTS.length} ${esc(tr('épreuves'))}</p><nav>
+      M.innerHTML = `<div class="pdMain"><h1>ZINGI SPORTS</h1><p class="sub">${esc(tr('Sports à deux'))} · ${SPORTS.length} ${esc(tr('épreuves'))}</p><nav>
           ${item('pdSolo', 'Jouer', 'Contre l\'ordi : choisis ton sport et ton adversaire', 'pdGo')}
           ${item('pdSea', 'Saison', '20 tournois, un classement mondial, des rivaux et des sponsors')}
           ${item('pdCup', 'Les Jeux', 'Cinq épreuves, trois rivaux, un podium')}

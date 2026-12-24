@@ -71,7 +71,7 @@ export function makeAlley(st, qual) {
     nc.strokeStyle = col; for (let k = 0; k < 9; k++) { nc.globalAlpha = 0.5 - k * 0.05; nc.lineWidth = 7 - k * 0.6; for (const sg of [-1, 1]) { const x = 1024 + sg * (620 + k * 46); nc.beginPath(); nc.moveTo(x - sg * 90, 0); nc.lineTo(x + sg * 60, 200); nc.lineTo(x - sg * 90, 400); nc.stroke(); } } nc.globalAlpha = 1;
     nc.textAlign = 'center'; nc.textBaseline = 'middle'; nc.fillStyle = '#fff'; nc.font = '900 ' + Math.min(200, 2300 / Math.max(6, big.length) * 1.1) + 'px "Segoe UI", Arial'; nc.fillText(big, 1024, small ? 165 : 205);
     if (small) { nc.fillStyle = col; nc.font = '700 74px "Segoe UI", Arial'; nc.fillText(small, 1024, 325); } nt.update(true); };
-  screen('PODIUM');
+  screen('ZINGI');
   const maskM = new StandardMaterial('maskM', scene); maskM.emissiveTexture = nt; maskM.disableLighting = true; maskM.diffuseColor = new Color3(0, 0, 0);
   const mask = add(MeshBuilder.CreatePlane('mask', { width: 5.6, height: 1.1 }, scene)); mask.position.set(0, 1.55, -L.LEN - 0.55); mask.rotation.y = Math.PI; mask.material = maskM; mirror.renderList.push(mask);
   box('maskB', 5.75, 1.2, 1.6, 0, 1.55, -L.LEN - 1.36, dark);

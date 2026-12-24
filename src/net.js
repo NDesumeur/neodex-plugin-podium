@@ -41,7 +41,7 @@ export function makeNet(ctx, H) {
     if (m.t === 'ping') tx({ t: 'pong', at: m.at });
     else if (m.t === 'pong') N.rtt = performance.now() - m.at;
     else if (m.t === 'hello') {
-      if (String(m.v) !== H.version) return close(tr("Vous n'avez pas la même version de Podium. Mettez-le à jour tous les deux."));
+      if (String(m.v) !== H.version) return close(tr("Vous n'avez pas la même version de Zingi Sports. Mettez-le à jour tous les deux."));
       const first = !N.hello; N.hello = { name: String(m.n || '').slice(0, 16), p: safeP(m.p) };
       if (first) { sendLob(); H.lobby(); }
     }

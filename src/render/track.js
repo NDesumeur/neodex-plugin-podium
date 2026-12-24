@@ -60,7 +60,7 @@ export function makeTrack(st, qual) {
   const adT = new DynamicTexture('trackAd', { width: 2048, height: 128 }, scene, true), ac = adT.getContext();
   ['#0b3a7a', '#141414', '#7a0b1e', '#0b5a33'].forEach((col, k) => { ac.fillStyle = col; ac.fillRect(k * 512, 0, 512, 128); });
   ac.font = 'bold 70px Arial, sans-serif'; ac.textBaseline = 'middle'; ac.textAlign = 'center';
-  ['PODIUM', 'NeoDex', '100 m', 'PODIUM'].forEach((w, k) => { ac.fillStyle = k % 2 ? '#ffd24a' : '#ffffff'; ac.fillText(w, k * 512 + 256, 68); });
+  ['ZINGI', 'NeoDex', '100 m', 'ZINGI'].forEach((w, k) => { ac.fillStyle = k % 2 ? '#ffd24a' : '#ffffff'; ac.fillText(w, k * 512 + 256, 68); });
   adT.update(true);
   const adM = pbr('trackAdM', [1, 1, 1], 0.45); adM.albedoTexture = adT; adM.emissiveTexture = adT; adM.emissiveColor = new Color3(0.5, 0.5, 0.5);
   for (let k = 0; k < 7; k++) { const b = add(MeshBuilder.CreateBox('tad', { width: 16, height: 0.9, depth: 0.1 }, scene), true); b.position.set(-12 + k * 18, 0.45, -1.6); b.rotation.y = Math.PI; b.material = adM; }

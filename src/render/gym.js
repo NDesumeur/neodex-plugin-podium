@@ -28,7 +28,7 @@ export function makeGym(st, qual) {
   const a1 = Math.atan2(Math.sqrt(7.24 ** 2 - 6.6 ** 2), 6.6);
   c.beginPath(); c.moveTo(X(6.6), Z(HZ + 1.575)); c.lineTo(X(6.6), Z(HZ - Math.sqrt(7.24 ** 2 - 6.6 ** 2))); c.arc(X(0), Z(HZ), 7.24 * k, a1, Math.PI - a1, false); c.lineTo(X(-6.6), Z(HZ + 1.575)); c.stroke();
   c.beginPath(); c.arc(X(0), Z(HZ - 12.4), 1.8 * k, 0, Math.PI * 2); c.stroke();   // le rond central, au bout du parquet
-  c.fillStyle = 'rgba(255,255,255,.9)'; c.font = `bold ${0.9 * k}px Arial`; c.textAlign = 'center'; c.fillText('PODIUM', X(0), Z(HZ - 9.6));
+  c.fillStyle = 'rgba(255,255,255,.9)'; c.font = `bold ${0.9 * k}px Arial`; c.textAlign = 'center'; c.fillText('ZINGI', X(0), Z(HZ - 9.6));
   tex.update(true); tex.anisotropicFilteringLevel = 16;
   const fm = pbr('gymFloorM', [1, 1, 1], 0.32); fm.albedoTexture = tex; fm.clearCoat.isEnabled = true; fm.clearCoat.intensity = 0.35;
   const floor = add(MeshBuilder.CreateGround('gymFloor', { width: W, height: L }, scene)); floor.position.set(0, 0, HZ + 4.6 - L / 2); floor.material = fm;

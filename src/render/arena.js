@@ -18,7 +18,7 @@ export function makeArena(st, qual) {
   c.fillStyle = '#d9dde2'; c.fillRect(0, 0, T, T);
   for (let i = 0; i < 2600; i++) { const x = Math.random() * T, y = Math.random() * T, r = 2 + Math.random() * 10; c.fillStyle = `rgba(80,70,60,${Math.random() * 0.025})`; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
   c.save(); c.translate(T / 2, T / 2); c.fillStyle = 'rgba(18,40,90,.85)'; c.beginPath(); c.arc(0, 0, 150, 0, 7); c.fill();
-  c.strokeStyle = '#ffd24a'; c.lineWidth = 10; c.stroke(); c.fillStyle = '#fff'; c.font = 'bold 64px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('PODIUM', 0, 0); c.restore();
+  c.strokeStyle = '#ffd24a'; c.lineWidth = 10; c.stroke(); c.fillStyle = '#fff'; c.font = 'bold 64px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ZINGI', 0, 0); c.restore();
   c.fillStyle = 'rgba(160,20,20,.85)'; c.fillRect(0, 0, 70, 70); c.fillStyle = 'rgba(20,50,160,.85)'; c.fillRect(T - 70, T - 70, 70, 70);
   tex.update(true);
   const cm = pbr('canvasM', [1, 1, 1], 0.85); cm.albedoTexture = tex; const gn = normalTex(scene, 'toile', 256, [24, 96], 0.8, 5); cm.bumpTexture = gn; gn.uScale = gn.vScale = 6; gn.level = 0.25;
@@ -26,7 +26,7 @@ export function makeArena(st, qual) {
   // la plateforme et sa jupe
   const sk = new DynamicTexture('skirt', { width: 2048, height: 256 }, scene, true), sc = sk.getContext();
   sc.fillStyle = '#0b1530'; sc.fillRect(0, 0, 2048, 256); sc.fillStyle = '#ffd24a'; sc.font = 'bold 120px Arial'; sc.textBaseline = 'middle';
-  for (let i = 0; i < 3; i++) sc.fillText('PODIUM  BOXE', 40 + i * 700, 130); sk.update(true);
+  for (let i = 0; i < 3; i++) sc.fillText('ZINGI  BOXE', 40 + i * 700, 130); sk.update(true);
   const skm = pbr('skirtM', [1, 1, 1], 0.6); skm.albedoTexture = sk; skm.emissiveTexture = sk; skm.emissiveColor = new Color3(0.15, 0.15, 0.15);
   const box = add(MeshBuilder.CreateBox('ringBase', { width: 7.3, height: -FLOOR - 0.02, depth: 7.3 }, scene)); box.position.y = FLOOR / 2 - 0.01; box.material = skm;
   // les coins : poteaux métal, coussins aux couleurs du coin, et les cordes entre eux
@@ -66,7 +66,7 @@ export function makeArena(st, qual) {
   const frame = add(MeshBuilder.CreateBox('jumboF', { width: 3.4, height: 0.15, depth: 3.4 }, scene)); frame.position.y = 8.32; frame.material = truss;
   const screen = (a, b, rnd) => { const g = scr.getContext(); g.fillStyle = '#05070d'; g.fillRect(0, 0, 1024, 512); g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = '#ffd24a'; g.font = 'bold 90px Arial'; g.fillText(rnd, 512, 120); g.fillStyle = '#fff'; g.font = 'bold 70px Arial'; g.fillText(a, 512, 280); g.fillStyle = '#9fb6ff'; g.font = '56px Arial'; g.fillText(b, 512, 400); scr.update(true); };
-  screen('PODIUM', '', 'BOXE');
+  screen('ZINGI', '', 'BOXE');
   const show = on => { for (const m of all) m.setEnabled(on); crowd.show(on); };
   show(false);
   // les cordes et le poteau entre la caméra et les boxeurs ne sont pas dessinés (leur ombre reste)

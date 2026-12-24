@@ -1,4 +1,4 @@
-# Podium
+# Zingi Sports
 
 Thirteen one-on-one 3D sports for NeoDex: against the CPU, two players on the same PC, or against a friend online.
 

@@ -1,4 +1,4 @@
-# Podium
+# Zingi Sports
 
 Treize sports en 3D en 1 contre 1 pour NeoDex : contre l'ordi, à deux sur le même PC ou contre un ami en ligne.
 

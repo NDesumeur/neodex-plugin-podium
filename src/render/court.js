@@ -99,7 +99,7 @@ export function makeCourt(st, qual) {
   const adTex = new DynamicTexture('ad', { width: 2048, height: 128 }, scene, true), ac = adTex.getContext();
   const grd = ac.createLinearGradient(0, 0, 0, 128); grd.addColorStop(0, '#0d2a52'); grd.addColorStop(1, '#081a36'); ac.fillStyle = grd; ac.fillRect(0, 0, 2048, 128);
   ac.font = 'bold 74px Arial, sans-serif'; ac.textBaseline = 'middle';
-  const words = ['PODIUM', 'NeoDex', 'OPEN', 'PODIUM', 'NeoDex', 'OPEN'];
+  const words = ['ZINGI', 'NeoDex', 'OPEN', 'ZINGI', 'NeoDex', 'OPEN'];
   words.forEach((w, i) => { ac.fillStyle = i % 3 === 1 ? '#ffd24a' : '#ffffff'; ac.fillText(w, 40 + i * 340, 68); });
   adTex.update(true); adTex.wrapU = Texture.WRAP_ADDRESSMODE;
   const adMat = new PBRMaterial('adMat', scene); adMat.albedoTexture = adTex; adMat.roughness = 0.5; adMat.metallic = 0; adMat.emissiveTexture = adTex; adMat.emissiveColor = new Color3(0.25, 0.25, 0.25);

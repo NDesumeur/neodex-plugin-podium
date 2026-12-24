@@ -1,4 +1,4 @@
-// Podium : sports en 3D à deux pour NeoDex. Fichier assemblé par tools/build.js depuis src/ : ne pas le modifier à la main. Contient Babylon.js (licence Apache-2.0).
+// Zingi Sports : sports en 3D à deux pour NeoDex. Fichier assemblé par tools/build.js depuis src/ : ne pas le modifier à la main. Contient Babylon.js (licence Apache-2.0).
 var Hse = Object.defineProperty;
 var Q = (i, e, t) => () => {
   if (t) throw t[0];
@@ -109299,7 +109299,7 @@ function z$(i, e) {
   let $ = de.MergeMeshes(V, !0);
   $.material = G, $.position.set(-N - 0.9, 0, 0), $.rotation.y = -Math.PI / 2, r.addShadowCaster($), s($);
   let q = new ii("ad", { width: 2048, height: 128 }, t, !0), oe = q.getContext(), ue = oe.createLinearGradient(0, 0, 0, 128);
-  ue.addColorStop(0, "#0d2a52"), ue.addColorStop(1, "#081a36"), oe.fillStyle = ue, oe.fillRect(0, 0, 2048, 128), oe.font = "bold 74px Arial, sans-serif", oe.textBaseline = "middle", ["PODIUM", "NeoDex", "OPEN", "PODIUM", "NeoDex", "OPEN"].forEach((Ue, We) => {
+  ue.addColorStop(0, "#0d2a52"), ue.addColorStop(1, "#081a36"), oe.fillStyle = ue, oe.fillRect(0, 0, 2048, 128), oe.font = "bold 74px Arial, sans-serif", oe.textBaseline = "middle", ["ZINGI", "NeoDex", "OPEN", "ZINGI", "NeoDex", "OPEN"].forEach((Ue, We) => {
     oe.fillStyle = We % 3 === 1 ? "#ffd24a" : "#ffffff", oe.fillText(Ue, 40 + We * 340, 68);
   }), q.update(!0), q.wrapU = et.WRAP_ADDRESSMODE;
   let B = new Zt("adMat", t);
@@ -109366,7 +109366,7 @@ function W$(i, e) {
     let q = Math.random() * o, oe = Math.random() * o, ue = 2 + Math.random() * 10;
     c.fillStyle = `rgba(80,70,60,${Math.random() * 0.025})`, c.beginPath(), c.arc(q, oe, ue, 0, 7), c.fill();
   }
-  c.save(), c.translate(o / 2, o / 2), c.fillStyle = "rgba(18,40,90,.85)", c.beginPath(), c.arc(0, 0, 150, 0, 7), c.fill(), c.strokeStyle = "#ffd24a", c.lineWidth = 10, c.stroke(), c.fillStyle = "#fff", c.font = "bold 64px Arial", c.textAlign = "center", c.textBaseline = "middle", c.fillText("PODIUM", 0, 0), c.restore(), c.fillStyle = "rgba(160,20,20,.85)", c.fillRect(0, 0, 70, 70), c.fillStyle = "rgba(20,50,160,.85)", c.fillRect(o - 70, o - 70, 70, 70), l.update(!0);
+  c.save(), c.translate(o / 2, o / 2), c.fillStyle = "rgba(18,40,90,.85)", c.beginPath(), c.arc(0, 0, 150, 0, 7), c.fill(), c.strokeStyle = "#ffd24a", c.lineWidth = 10, c.stroke(), c.fillStyle = "#fff", c.font = "bold 64px Arial", c.textAlign = "center", c.textBaseline = "middle", c.fillText("ZINGI", 0, 0), c.restore(), c.fillStyle = "rgba(160,20,20,.85)", c.fillRect(0, 0, 70, 70), c.fillStyle = "rgba(20,50,160,.85)", c.fillRect(o - 70, o - 70, 70, 70), l.update(!0);
   let f = a("canvasM", [1, 1, 1], 0.85);
   f.albedoTexture = l;
   let u = Lr(t, "toile", 256, [24, 96], 0.8, 5);
@@ -109375,7 +109375,7 @@ function W$(i, e) {
   d.material = f, d.position.y = 0, d.rotation.y = Math.PI;
   let h = new ii("skirt", { width: 2048, height: 256 }, t, !0), p = h.getContext();
   p.fillStyle = "#0b1530", p.fillRect(0, 0, 2048, 256), p.fillStyle = "#ffd24a", p.font = "bold 120px Arial", p.textBaseline = "middle";
-  for (let $ = 0; $ < 3; $++) p.fillText("PODIUM  BOXE", 40 + $ * 700, 130);
+  for (let $ = 0; $ < 3; $++) p.fillText("ZINGI  BOXE", 40 + $ * 700, 130);
   h.update(!0);
   let m = a("skirtM", [1, 1, 1], 0.6);
   m.albedoTexture = h, m.emissiveTexture = h, m.emissiveColor = new Me(0.15, 0.15, 0.15);
@@ -109438,7 +109438,7 @@ function W$(i, e) {
     let ue = P.getContext();
     ue.fillStyle = "#05070d", ue.fillRect(0, 0, 1024, 512), ue.textAlign = "center", ue.textBaseline = "middle", ue.fillStyle = "#ffd24a", ue.font = "bold 90px Arial", ue.fillText(oe, 512, 120), ue.fillStyle = "#fff", ue.font = "bold 70px Arial", ue.fillText($, 512, 280), ue.fillStyle = "#9fb6ff", ue.font = "56px Arial", ue.fillText(q, 512, 400), P.update(!0);
   };
-  O("PODIUM", "", "BOXE");
+  O("ZINGI", "", "BOXE");
   let G = ($) => {
     for (let q of s) q.setEnabled($);
     z.show($);
@@ -109782,7 +109782,7 @@ function q$(i, e) {
     }
     w.globalAlpha = 1, w.textAlign = "center", w.textBaseline = "middle", w.fillStyle = "#fff", w.font = "900 " + Math.min(200, 2300 / Math.max(6, se.length) * 1.1) + 'px "Segoe UI", Arial', w.fillText(se, 1024, _e ? 165 : 205), _e && (w.fillStyle = ie, w.font = '700 74px "Segoe UI", Arial', w.fillText(_e, 1024, 325)), L.update(!0);
   };
-  ae("PODIUM");
+  ae("ZINGI");
   let Y = new tr("maskM", t);
   Y.emissiveTexture = L, Y.disableLighting = !0, Y.diffuseColor = new Me(0, 0, 0);
   let j = n(Te.CreatePlane("mask", { width: 5.6, height: 1.1 }, t));
@@ -110073,7 +110073,7 @@ function K$(i, e) {
   let re = new ii("pitchAd", { width: 2048, height: 128 }, t, !0), ce = re.getContext();
   ["#0b3a7a", "#7a0b1e", "#0b5a33", "#141414"].forEach((Fe, nt) => {
     ce.fillStyle = Fe, ce.fillRect(nt * 512, 0, 512, 128);
-  }), ce.font = "bold 70px Arial, sans-serif", ce.textBaseline = "middle", ce.textAlign = "center", ["PODIUM", "NeoDex", "PODIUM CUP", "NeoDex"].forEach((Fe, nt) => {
+  }), ce.font = "bold 70px Arial, sans-serif", ce.textBaseline = "middle", ce.textAlign = "center", ["ZINGI", "NeoDex", "ZINGI CUP", "NeoDex"].forEach((Fe, nt) => {
     ce.fillStyle = nt % 2 ? "#ffd24a" : "#ffffff", ce.fillText(Fe, nt * 512 + 256, 68);
   }), re.update(!0), re.wrapU = et.WRAP_ADDRESSMODE;
   let J = a("pitchAdM", [1, 1, 1], 0.45);
@@ -120103,7 +120103,7 @@ function Tse(i, e) {
   let V = new ii("trackAd", { width: 2048, height: 128 }, t, !0), $ = V.getContext();
   ["#0b3a7a", "#141414", "#7a0b1e", "#0b5a33"].forEach((ge, Se) => {
     $.fillStyle = ge, $.fillRect(Se * 512, 0, 512, 128);
-  }), $.font = "bold 70px Arial, sans-serif", $.textBaseline = "middle", $.textAlign = "center", ["PODIUM", "NeoDex", "100 m", "PODIUM"].forEach((ge, Se) => {
+  }), $.font = "bold 70px Arial, sans-serif", $.textBaseline = "middle", $.textAlign = "center", ["ZINGI", "NeoDex", "100 m", "ZINGI"].forEach((ge, Se) => {
     $.fillStyle = Se % 2 ? "#ffd24a" : "#ffffff", $.fillText(ge, Se * 512 + 256, 68);
   }), V.update(!0);
   let q = a("trackAdM", [1, 1, 1], 0.45);
@@ -121380,7 +121380,7 @@ function Dse(i, e) {
     d.fillStyle = "rgba(80,45,15,.18)", d.fillRect(Math.random() * c, Math.floor(Math.random() * h / (0.075 * f)) * 0.075 * f, 1.5, 0.075 * f);
   d.fillStyle = "rgba(30,60,140,.85)", d.fillRect(p(-2.45), m(Ir + 1.575), 4.9 * f, 5.8 * f), d.strokeStyle = "#fff", d.lineWidth = 0.05 * f, d.strokeRect(p(-2.45), m(Ir + 1.575), 4.9 * f, 5.8 * f), d.beginPath(), d.arc(p(0), m(Ir + 1.575 - 5.8), 1.8 * f, 0, Math.PI), d.stroke();
   let _ = Math.atan2(Math.sqrt(7.24 ** 2 - 6.6 ** 2), 6.6);
-  d.beginPath(), d.moveTo(p(6.6), m(Ir + 1.575)), d.lineTo(p(6.6), m(Ir - Math.sqrt(7.24 ** 2 - 6.6 ** 2))), d.arc(p(0), m(Ir), 7.24 * f, _, Math.PI - _, !1), d.lineTo(p(-6.6), m(Ir + 1.575)), d.stroke(), d.beginPath(), d.arc(p(0), m(Ir - 12.4), 1.8 * f, 0, Math.PI * 2), d.stroke(), d.fillStyle = "rgba(255,255,255,.9)", d.font = `bold ${0.9 * f}px Arial`, d.textAlign = "center", d.fillText("PODIUM", p(0), m(Ir - 9.6)), u.update(!0), u.anisotropicFilteringLevel = 16;
+  d.beginPath(), d.moveTo(p(6.6), m(Ir + 1.575)), d.lineTo(p(6.6), m(Ir - Math.sqrt(7.24 ** 2 - 6.6 ** 2))), d.arc(p(0), m(Ir), 7.24 * f, _, Math.PI - _, !1), d.lineTo(p(-6.6), m(Ir + 1.575)), d.stroke(), d.beginPath(), d.arc(p(0), m(Ir - 12.4), 1.8 * f, 0, Math.PI * 2), d.stroke(), d.fillStyle = "rgba(255,255,255,.9)", d.font = `bold ${0.9 * f}px Arial`, d.textAlign = "center", d.fillText("ZINGI", p(0), m(Ir - 9.6)), u.update(!0), u.anisotropicFilteringLevel = 16;
   let g = a("gymFloorM", [1, 1, 1], 0.32);
   g.albedoTexture = u, g.clearCoat.isEnabled = !0, g.clearCoat.intensity = 0.35;
   let E = n(Te.CreateGround("gymFloor", { width: o, height: l }, t));
@@ -122341,7 +122341,7 @@ function Gse(i, e) {
     if (A.t === "ping") a({ t: "pong", at: A.at });
     else if (A.t === "pong") s.rtt = performance.now() - A.at;
     else if (A.t === "hello") {
-      if (String(A.v) !== e.version) return l(r("Vous n'avez pas la même version de Podium. Mettez-le à jour tous les deux."));
+      if (String(A.v) !== e.version) return l(r("Vous n'avez pas la même version de Zingi Sports. Mettez-le à jour tous les deux."));
       let T = !s.hello;
       s.hello = { name: String(A.n || "").slice(0, 16), p: h(A.p) }, T && (u(), e.lobby());
     } else if (A.t === "lob" && s.hello) {
@@ -122897,10 +122897,10 @@ var Uw = `.pdView { position: relative; overflow: hidden; background: #0b1220; f
 .pdCyc em { font-style: normal; font-size: 15px; background: rgba(8,10,16,.72); padding: 5px 10px; border-radius: 8px; } .pdCyc em:empty { display: none; }\r
 \r
 /* l'accueil du jeu : le titre et les entrées à gauche, la salle en 3D derrière */\r
-.pdMenu.main { backdrop-filter: none; align-items: flex-start; justify-content: center; padding-left: max(24px, 7vw); background: linear-gradient(90deg, rgba(4,8,18,.88) 0%, rgba(4,8,18,.6) 32%, rgba(4,8,18,0) 62%); }\r
+.pdMenu.main { backdrop-filter: none; align-items: flex-start; justify-content: safe center; padding-left: max(24px, 7vw); background: linear-gradient(90deg, rgba(4,8,18,.88) 0%, rgba(4,8,18,.6) 32%, rgba(4,8,18,0) 62%); }\r
 .pdMain { display: flex; flex-direction: column; gap: 14px; }\r
 .pdMain nav, .pdLast, .pdMain .pdMsg { width: min(400px, calc(100vw - 48px)); }\r
-.pdMain h1 { font-size: 84px; letter-spacing: 14px; line-height: 1; white-space: nowrap; }\r
+.pdMain h1 { font-size: min(72px, 5vw, 7.5vh); letter-spacing: .1em; line-height: 1; white-space: nowrap; }\r
 .pdMain .sub { margin: 0 0 14px; }\r
 .pdMain nav { display: flex; flex-direction: column; gap: 10px; }\r
 .pdItem { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 14px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(10,16,32,.6); color: #fff; backdrop-filter: blur(6px); transition: transform .12s, border-color .12s, background .12s; }\r
@@ -122910,8 +122910,9 @@ var Uw = `.pdView { position: relative; overflow: hidden; background: #0b1220; f
 .pdItem.pdGo:hover, .pdItem.pdGo:focus-visible { background: linear-gradient(180deg, #fff0a8, #ffc93a); }\r
 .pdLast { margin: 6px 0 0; font-size: 13px; opacity: .7; }\r
 .pdTop { display: flex; align-items: center; gap: 16px; width: min(1120px, calc(100% - 32px)); }\r
-@media (max-height: 700px) { .pdMain h1 { font-size: 56px; } .pdItem { padding: 10px 16px; } .pdItem.pdGo { padding: 12px 18px; } .pdItem small { display: none; } }\r
-@media (max-width: 760px) { .pdMenu.main { padding-left: 0; align-items: center; background: rgba(4,8,18,.7); } .pdMain h1 { font-size: 56px; letter-spacing: 8px; } }\r
+@media (max-height: 940px) { .pdMain { gap: 8px; } .pdMain nav { gap: 7px; } .pdMain .sub { margin-bottom: 4px; } .pdItem { padding: 9px 18px; } .pdItem.pdGo { padding: 12px 20px; } }
+@media (max-height: 700px) { .pdItem { padding: 10px 16px; } .pdItem.pdGo { padding: 12px 18px; } .pdItem small { display: none; } }\r
+@media (max-width: 760px) { .pdMenu.main { padding-left: 0; align-items: center; background: rgba(4,8,18,.7); } }\r
 \r
 /* Les Jeux */\r
 .pdCups { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }\r
@@ -123072,7 +123073,7 @@ var ze = (i) => String(i).replace(/[&<>\x22]/g, (e) => ({ "&": "&amp;", "<": "&l
 ], aR = { tennis: x0, boxe: qA, bowling: $x, penalty: jN, archery: KN, sprint: sw, golf: Sw, baseball: Aw, swim: lw, trap: cw, pool: hw, petanque: pw, hoops: gw }, Ia = (i) => Cc.find((e) => e.id === i) || Cc[0], kse = (i, e) => Ia(i).len[1].includes(e) ? e : Ia(i).len[2], q_ = (i) => aR[i.sport in aR ? i.sport : "tennis"].newMatch({ ...i, games: i.len }), Vw = (i, e) => aR[i.sport].step(i, e);
 async function mIt(i) {
   let e = i.view || document.body, t = i.t || ((Ce) => Ce), r = i.host;
-  r?.addStyle ? r.addStyle(Uw) : document.head.appendChild(Object.assign(document.createElement("style"), { textContent: Uw })), e.classList.add("pdView"), e.innerHTML = `<canvas id="pdCv" tabindex="0" aria-label="Podium"></canvas>
+  r?.addStyle ? r.addStyle(Uw) : document.head.appendChild(Object.assign(document.createElement("style"), { textContent: Uw })), e.classList.add("pdView"), e.innerHTML = `<canvas id="pdCv" tabindex="0" aria-label="Zingi Sports"></canvas>
   <div class="pdLayer">
     <div class="pdScore" id="pdScore" hidden></div>
     <div class="pdCall" id="pdCall"></div>
@@ -123466,7 +123467,7 @@ async function mIt(i) {
     let $e = (Ke) => ["🥇", "🥈", "🥉"][Ke] || "", Nt = () => `<table class="pdStand">${j0(Oe).map((Ke, At) => `<tr class="${Ke ? "" : "me"}"><td>${At + 1}</td><td>${ze(Ke ? Oe.riv[Ke - 1].name : t("Toi"))}</td><td>${ze(Ke ? t(Ic[Oe.riv[Ke - 1].lvl]) : "")}</td><td><b>${Oe.pts[Ke]}</b> pts</td></tr>`).join("")}</table>`;
     if (qt === "home") {
       let Ke = (At, Ct, wt, Xt = "") => `<button class="pdItem ${Xt}" id="${At}"><b>${ze(t(Ct))}</b><small>${ze(t(wt))}</small></button>`;
-      Ce.innerHTML = `<div class="pdMain"><h1>PODIUM</h1><p class="sub">${ze(t("Sports à deux"))} · ${Cc.length} ${ze(t("épreuves"))}</p><nav>
+      Ce.innerHTML = `<div class="pdMain"><h1>ZINGI SPORTS</h1><p class="sub">${ze(t("Sports à deux"))} · ${Cc.length} ${ze(t("épreuves"))}</p><nav>
           ${Ke("pdSolo", "Jouer", "Contre l'ordi : choisis ton sport et ton adversaire", "pdGo")}
           ${Ke("pdSea", "Saison", "20 tournois, un classement mondial, des rivaux et des sponsors")}
           ${Ke("pdCup", "Les Jeux", "Cinq épreuves, trois rivaux, un podium")}

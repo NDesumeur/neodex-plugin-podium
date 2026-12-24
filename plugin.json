@@ -1,7 +1,7 @@
 {
   "id": "neodex.podium",
-  "name": "Podium",
-  "version": "1.0.0",
+  "name": "Zingi Sports",
+  "version": "1.0.1",
   "author": "NDesumeur",
   "description": "Treize sports en 3D en 1 contre 1 : tennis, boxe, bowling, tirs au but, tir à l'arc, 100 m, golf, baseball, natation, tir au pigeon, billard, pétanque et basket. Contre l'ordi, à deux sur le même PC ou entre amis en ligne. Une saison de 20 tournois avec classement mondial, rivaux et sponsors, des coupes, 65 défis et un vestiaire à débloquer. Jour, nuit sous les projecteurs ou pluie.",
   "icon": "icon.png",
@@ -27,7 +27,7 @@
   ],
   "succes": [
     { "id": "premiere-victoire", "nom": "Première victoire", "texte": "Gagner un match contre l'ordi" },
-    { "id": "champion", "nom": "Champion du Podium", "texte": "Battre l'ordi au niveau Champion" },
+    { "id": "champion", "nom": "Champion des Zingi Sports", "texte": "Battre l'ordi au niveau Champion" },
     { "id": "ko", "nom": "K.-O. !", "texte": "Gagner un combat de boxe par K.-O." },
     { "id": "dinde", "nom": "La dinde", "texte": "Faire trois abats (strikes) de suite au bowling" }
   ],
